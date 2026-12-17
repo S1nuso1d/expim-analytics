@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EXPIM Analytics</title><link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">E</div><div><b>EXPIM</b><small>Analytics workspace</small></div></div>
+    <div class="nav-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+    <button class="nav active" data-view="overview">◫ <span>Обзор</span></button>
+    <button class="nav" data-view="sales">↗ <span>Продажи</span></button>
+    <button class="nav" data-view="purchases">↓ <span>Поступления</span></button>
+    <button class="nav" data-view="products">▦ <span>Товары и остатки</span></button>
+    <div class="sidebar-bottom"><span class="dot"></span> Локальная демо-система</div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><div class="eyebrow">УПРАВЛЕНЧЕСКАЯ АНАЛИТИКА</div><h1 id="page-title">Обзор бизнеса</h1></div>
+      <div class="filters"><input id="date-from" type="date" value="2026-12-01"><span>—</span><input id="date-to" type="date" value="2026-12-31"><button class="btn secondary" id="apply-filter">Применить</button></div>
+    </header>
+    <div class="content">
+      <div class="notice"><span class="notice-dot"></span><span>Демонстрационные данные · декабрь 2026</span><span class="notice-right">Данные обновляются автоматически</span></div>
+      <section id="overview-view">
+        <div class="kpis">
+          <article class="kpi"><div class="kpi-label">Выручка <span>↗</span></div><div class="kpi-value" id="revenue">—</div><div class="kpi-foot">Сумма продаж за период</div></article>
+          <article class="kpi"><div class="kpi-label">Прибыль <span class="green">↗</span></div><div class="kpi-value green" id="profit">—</div><div class="kpi-foot">После себестоимости и расходов</div></article>
+          <article class="kpi"><div class="kpi-label">Маржинальность</div><div class="kpi-value" id="margin">—</div><div class="kpi-foot">Прибыль / выручка</div></article>
+          <article class="kpi"><div class="kpi-label">Товарные остатки</div><div class="kpi-value" id="stock-value">—</div><div class="kpi-foot" id="stock-units">По закупочной стоимости</div></article>
+        </div>
+        <div class="grid-two">
+          <article class="panel"><div class="panel-head"><div><h2>Прибыль по товарам</h2><p>Результат после расходов площадок</p></div><span class="tag">ТОП ПО ПРИБЫЛИ</span></div><div id="product-bars" class="bars"></div></article>
+          <article class="panel"><div class="panel-head"><div><h2>Структура расходов</h2><p>Распределение затрат</p></div></div><div id="expense-list" class="expense-list"></div></article>
+        </div>
+        <article class="panel"><div class="panel-head"><div><h2>Результаты по площадкам</h2><p>Сравнение финансовой эффективности</p></div></div><div class="table-wrap"><table><thead><tr><th>Площадка</th><th>Выручка</th><th>Себестоимость</th><th>Расходы</th><th>Прибыль</th></tr></thead><tbody id="market-table"></tbody></table></div></article>
+        <article class="panel"><div class="panel-head"><div><h2>Последние продажи</h2><p>Нажмите на операцию, чтобы увидеть расчёт</p></div></div><div class="table-wrap"><table><thead><tr><th>Дата</th><th>Площадка</th><th>Товар</th><th>Кол-во</th><th>Выручка</th><th>Прибыль</th><th></th></tr></thead><tbody id="sales-table"></tbody></table></div></article>
+      </section>
+      <section id="sales-view" class="hidden"><div class="section-head"><div><h2>Продажи</h2><p>Операции маркетплейсов и детализация себестоимости</p></div><button class="btn" id="open-sale">＋ Добавить продажу</button></div><div class="panel table-wrap"><table><thead><tr><th>Дата</th><th>Площадка</th><th>Товар</th><th>Кол-во</th><th>Выручка</th><th>Себестоимость</th><th>Прибыль</th><th></th></tr></thead><tbody id="sales-table-all"></tbody></table></div></section>
+      <section id="purchases-view" class="hidden"><div class="section-head"><div><h2>Поступления</h2><p>Закупочные партии и стоимость единицы товара</p></div><button class="btn" id="open-purchase">＋ Добавить поступление</button></div><div class="panel table-wrap"><table><thead><tr><th>Дата</th><th>Документ</th><th>Товар</th><th>Кол-во</th><th>Цена за единицу</th><th>Сумма</th></tr></thead><tbody id="purchases-table"></tbody></table></div></section>
+      <section id="products-view" class="hidden"><div class="section-head"><div><h2>Товары и остатки</h2><p>Остатки оценены по стоимости оставшихся FIFO-партий</p></div></div><div class="panel table-wrap"><table><thead><tr><th>Товар</th><th>Артикул</th><th>Продано</th><th>Остаток</th><th>Стоимость остатка</th><th>Прибыль за период</th></tr></thead><tbody id="products-table"></tbody></table></div></section>
+    </div>
+  </main>
+</div>
+<div class="modal-backdrop hidden" id="modal"><div class="modal"><div class="modal-head"><div><h2 id="modal-title">Добавить операцию</h2><p id="modal-subtitle">Данные пересчитаются автоматически</p></div><button class="close" id="close-modal">×</button></div><form id="operation-form"><div id="form-fields"></div><div class="form-error" id="form-error"></div><div class="modal-actions"><button type="button" class="btn secondary" id="cancel-modal">Отмена</button><button type="submit" class="btn">Сохранить операцию</button></div></form></div></div>
+<div class="modal-backdrop hidden" id="detail-modal"><div class="modal wide"><div class="modal-head"><div><h2>Детализация продажи</h2><p>Из чего сформировался финансовый результат</p></div><button class="close" id="close-detail">×</button></div><div id="detail-content"></div></div></div>
+<script src="/static/app.js"></script>
+</body></html>
